@@ -1,6 +1,6 @@
 # Numpad en aangepaste Lily58-print (route 2)
 
-Status: 16 november 2026 (draaiknop op de helften §4b, draaiknop op het numpad §4c). Beide printen zijn gerouteerd, door de DRC en als Gerbers geëxporteerd; de Gerbers staan in `pcb/` (zie §6 en §8). Dit document is de repo-versie van het projectdocument `numpad-ontwerp.md` (versie 6).
+Status: 21 december 2026 (draaiknop op de helften §4b, draaiknop op het numpad §4c, bestelling JLCPCB §6b). Beide printen zijn gerouteerd, door de DRC en als Gerbers geëxporteerd; de Gerbers staan in `pcb/` (zie §6 en §8). Dit document is de repo-versie van het projectdocument `numpad-ontwerp.md` (versie 7).
 
 ## 1. Principe
 - Het numpad heeft 20 toetsen (4 × 5, alles 1u, 19,05 mm, MX-hotswap) en een I/O-expander **MCP23017** op de print. Het heeft geen eigen controller.
@@ -72,6 +72,16 @@ Per zip: F_Cu, B_Cu, F/B_Mask, F/B_Silkscreen, Edge_Cuts, PTH.drl, NPTH.drl (Pro
 - **Passingsproef Lily58 (24 nov):** `pcb/lily58-pro/Lily58_Pro_uit_gerbers.step` (gemaakt uit de Gerbers) 3D-geprint; een MX-switch past. Nog niet getest: EC11 op SW25 (pennen en sleuven) en de magnetische connector J_NP (gaten ø1,0 mm, connector komt in januari).
 - Numpad **v0.4** (96,2 × 132,75 mm, met draaiknop): `pcb/numpad/numpad_gerbers_v0.4.zip` (16 nov). Gecontroleerd: 13 × ø1,0 (J1/J2 + 5 encoderpennen), 15 via's, 2 sleuven (lipjes), 6 × M3. De zip van v0.3 (`..._ZONDER_draaiknop.zip`) niet meer bestellen.
 
+## 6b. Bestelling bij JLCPCB (21 dec 2026)
+Besluit Harm: bestellen bij JLCPCB in plaats van PCBWay.
+- **In het winkelmandje (21 dec):** `Lily58_Pro_gerbers.zip` (13 nov) en `numpad_gerbers_v0.4.zip` (16 nov), rechtstreeks uit deze repo geüpload. JLCPCB herkent 148,52 × 106,33 mm en 96,2 × 132,75 mm.
+- **Instellingen, beide printen:** FR-4, 2 lagen, 1,6 mm, **zwart**, witte opdruk, **HASL loodvrij**, 1 oz koper, via's tented, min. via 0,3/(0,4/0,45) mm, "Remove Mark", volledige elektrische test (flying probe), **5 stuks**. Levertijd 3 dagen (zwart +1 dag). Prijs $13,20 (Lily58) en $11,60 (numpad), verzending ca. $22 (DHL).
+- **Controle tegen de JLCPCB-regels** (min. spoor/afstand 0,127 mm, via ≥ 0,3/0,5 mm, koperring PTH ≥ 0,13 mm, doorgemetalliseerde sleuf ≥ 0,5 mm, sleuf zonder koper ≥ 1,0 mm, gat-tot-gat verschillende netten ≥ 0,5 mm):
+  - Numpad: alles binnen de regels.
+  - Lily58, **bewust geaccepteerd risico:** SDA-via (96,05; 67,81) en GND-via (96,7; 67,8), beide 0,5/0,3 mm, liggen 0,35 mm uit elkaar (gat tot gat; regel 0,5 mm). Koperafstand 0,15 mm (binnen 0,127). Ergste geval: kortsluiting SDA–GND op een print; de elektrische test vindt dat normaal. Gevolg op die helft: OLED en numpad werken niet, toetsen en verbinding met de andere helft wel; geen schade (pull-up 4,7 kΩ, ca. 1 mA). Oplossing: reserveprint (5 printen voor 2 helften). Bij PCBWay was dit binnen de regels (via's ≥ 0,28 mm).
+  - Lily58, klein: montagegaten TH3–TH7 (ø4,7 mm) hebben een koperring van 0,1 mm (regel 0,13 mm). Uit het originele ontwerp, alleen mechanisch; niets aan gedaan.
+- **Nog open:** magnetische connector (gaten ø1,0 mm) pas na levering (3–13 jan 2027) te controleren.
+
 ## 7. Scripts in deze repo (`pcb/scripts/`)
 | Script | Doet |
 |---|---|
@@ -86,6 +96,6 @@ Per zip: F_Cu, B_Cu, F/B_Mask, F/B_Silkscreen, Edge_Cuts, PTH.drl, NPTH.drl (Pro
 KiCad-bestanden, DRC-rapporten en Gerber-zips staan sinds 13 nov in [`pcb/`](../pcb) (zie `pcb/README.md`).
 
 ## Volgende stappen
-1. Bestellen bij PCBWay: beide zips; 2 lagen, 1,6 mm, HASL loodvrij; 5 stuks per print.
+1. Bestelling bij JLCPCB afrekenen (staat klaar in het winkelmandje, zie §6b).
 2. EC11-encoders bestellen (3 stuks: 2 helften + numpad; met drukknop, as 20 mm) en knoppen ø ≤ 19 mm.
 3. Firmware: QMK-keyboard met custom matrix voor de MCP23017.
