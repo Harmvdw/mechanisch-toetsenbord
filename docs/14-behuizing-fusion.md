@@ -77,11 +77,17 @@ Controle: 0 botsingen; knop tot kap 2,5 mm; huis tot plaatuitsparing 1,0 mm rond
 
 ## Nog te doen
 
+- **Nog niet in Fusion ("Opzet 1-0-1"), wel in `behuizing.py` (21 dec):**
+  1. TH3–TH7: steunbus ø5 met M2-tapgat vervangen door een pen ø4,4 van de bodem tot de onderkant van de plaat (z 4,0–12,6), zonder tapgat. Nieuwe parameter `pen_d` = 4,4 mm. TH1/TH2 blijven zoals ze zijn. Reden en maten: [13-behuizing.md](13-behuizing.md), "TH3–TH7: pennen".
+  2. Resetsleuf in de linkerwand vervalt (features "Resetgat" en "Resetsleuf").
+  3. Gat ø2 door het dak van de kap boven de resetknop, master (−73,6; −21,49). Parameter `reset_gat` = 2 mm.
+  Daarna botsingscontrole en STEP/STL exporteren. Linkerhelft volgt via de spiegeling.
+
 - ~~Print aanpassen voor de draaiknop~~ gedaan op 13 nov: zie [12-numpad-en-pcb-route2.md §4b](12-numpad-en-pcb-route2.md). De encoder staat precies op het hart van de toets (geen verschuiving); de referentie in Fusion klopt daarmee. Pennen: A/C/B op 7 mm links van het hart, S1/S2 op 7,5 mm rechts, lipjes op ±5,6 mm.
 
 - STEP/STL uit Fusion exporteren naar `behuizing/export/`.
 - ~~Numpad in Fusion (bak en plaat)~~ gedaan op 16 nov, zie onderaan. Het document is nog **niet opgeslagen**.
-- Stuklijst met schroeven, afstandsbussen en voetjes (E19).
+- Stuklijst met schroeven, afstandsbussen en voetjes (E19). Let op: op TH3–TH7 geen M2-schroeven meer.
 - Na levering van de connector: `conn_diepte` aanpassen.
 
 ## Controle 16 nov: draaiknop in Fusion tegenover de print

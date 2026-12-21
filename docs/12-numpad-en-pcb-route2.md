@@ -18,7 +18,7 @@ Custom matrix (`CUSTOM_MATRIX = lite`). Voorbeelden in de QMK-repo: `ktec/ergodo
 Opzet: per helft 5 (MCU) + 5 (expander) rijen → `MATRIX_ROWS 20`, `MATRIX_COLS 6`. Beide helften dezelfde code; de helft zonder numpad slaat de expander over. Numpad-rijen twee keer in de keymap (links en rechts). Split blijft serieel over TRRS. Nog niet gebouwd of getest.
 
 ## 3. Connector
-- Magnetische pogo-connector, 4 pennen, 2,54 mm, haaks. AliExpress, Qing-Tao Store, item 1005008736904631, variant **"4P With Ear Curved"**, ca. €1 per set. **3 sets** (2 nodig), uit dezelfde listing. Levering 3–13 januari 2027.
+- Magnetische pogo-connector, 4 pennen, 2,54 mm, haaks. AliExpress, Qing-Tao Store, item 1005008736904631, variant **"4P With Ear Curved"**, ca. €1 per set. **3 sets** (2 nodig), uit dezelfde listing. **Nog niet besteld (21 dec 2026).**
 - Geen maattekening. Footprint generiek: 4 pads op 2,54 mm, gat 1,0 mm. Na ontvangst opmeten; de behuizing gebruikt de parameter `conn_diepte` (zie [13-behuizing.md](13-behuizing.md)).
 - Contactvlak-helft op elke toetsenbordhelft (J_NP), pennen-helft op het numpad (J1 links, J2 rechts). Penvolgorde van boven naar beneden: 1 GND, 2 SDA, 3 SCL, 4 VCC.
 - Montagezijde (voor gelijke magneetpolariteit): J_NP aan de F.Cu-zijde van de Lily58-print (rechterhelft = bovenkant, linkerhelft = onderkant). Numpad: J1 bovenkant, J2 onderkant.
@@ -69,7 +69,7 @@ Besluit Harm: draaiknop in de bovenstrook; alle 20 toetsen blijven.
 ## 6. Gerbers
 Per zip: F_Cu, B_Cu, F/B_Mask, F/B_Silkscreen, Edge_Cuts, PTH.drl, NPTH.drl (Protel-extensies, mm).
 - Lily58: omtrek tot x = 231,46 mm. **Versie met encoder: 13 nov** (`pcb/lily58-pro/Lily58_Pro_gerbers.zip`). Gecontroleerd: 2 sleuven 2,6 × 1,5 (lipjes), 4 × ø1,5 (switch), 14 × ø1,0 (o.a. 5 encoderpennen); 2 pootjesgaten en 8 hotswap-gaten minder dan de versie van 12 nov.
-- **Passingsproef Lily58 (24 nov):** `pcb/lily58-pro/Lily58_Pro_uit_gerbers.step` (gemaakt uit de Gerbers) 3D-geprint; een MX-switch past. Nog niet getest: EC11 op SW25 (pennen en sleuven) en de magnetische connector J_NP (gaten ø1,0 mm, connector komt in januari).
+- **Passingsproef Lily58 (24 nov):** `pcb/lily58-pro/Lily58_Pro_uit_gerbers.step` (gemaakt uit de Gerbers) 3D-geprint; een MX-switch past. Nog niet getest: EC11 op SW25 (pennen en sleuven) en de magnetische connector J_NP (gaten ø1,0 mm; connector nog niet besteld).
 - Numpad **v0.4** (96,2 × 132,75 mm, met draaiknop): `pcb/numpad/numpad_gerbers_v0.4.zip` (16 nov). Gecontroleerd: 13 × ø1,0 (J1/J2 + 5 encoderpennen), 15 via's, 2 sleuven (lipjes), 6 × M3. De zip van v0.3 (`..._ZONDER_draaiknop.zip`) niet meer bestellen.
 
 ## 6b. Bestelling bij JLCPCB (21 dec 2026)
@@ -80,7 +80,8 @@ Besluit Harm: bestellen bij JLCPCB in plaats van PCBWay.
   - Numpad: alles binnen de regels.
   - Lily58, **bewust geaccepteerd risico:** SDA-via (96,05; 67,81) en GND-via (96,7; 67,8), beide 0,5/0,3 mm, liggen 0,35 mm uit elkaar (gat tot gat; regel 0,5 mm). Koperafstand 0,15 mm (binnen 0,127). Ergste geval: kortsluiting SDA–GND op een print; de elektrische test vindt dat normaal. Gevolg op die helft: OLED en numpad werken niet, toetsen en verbinding met de andere helft wel; geen schade (pull-up 4,7 kΩ, ca. 1 mA). Oplossing: reserveprint (5 printen voor 2 helften). Bij PCBWay was dit binnen de regels (via's ≥ 0,28 mm).
   - Lily58, klein: montagegaten TH3–TH7 (ø4,7 mm) hebben een koperring van 0,1 mm (regel 0,13 mm). Uit het originele ontwerp, alleen mechanisch; niets aan gedaan.
-- **Nog open:** magnetische connector (gaten ø1,0 mm) pas na levering (3–13 jan 2027) te controleren.
+- **TRRS-bus:** de print heeft de footprint MJ-4PP-9. Besluit Harm (21 dec): de PJ-320A proberen (penafstand wijkt ca. 0,2 mm af; zo nodig pootjes iets bijbuigen).
+- **Nog open:** magnetische connector (gaten ø1,0 mm) pas na levering te controleren; de connector is nog niet besteld (21 dec).
 
 ## 7. Scripts in deze repo (`pcb/scripts/`)
 | Script | Doet |

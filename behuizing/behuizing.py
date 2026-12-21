@@ -41,7 +41,9 @@ P = dict(
     m3_gat=2.5,           # tapgat M3 in de wand
     m3_vrij=3.4,          # doorgaand gat M3 in plaat/kap
     m2_gat=1.6,           # tapgat M2 in steunbus
-    bus_d=5.0,            # steunbus onder de print
+    bus_d=5.0,            # steunbus onder de print op TH1/TH2 (gat ø2,4, M2-afstandsbus naar de kap)
+    pen_d=4.4,            # pen door TH3-TH7 (gat ø4,7) tot onder de plaat; geen schroef (21 dec 2026, zie docs/13)
+    reset_gat=2.0,        # gat in het dak van de kap boven de resetknop, voor een drukpen (21 dec 2026)
     voet_d=10.0, voet_diepte=1.0,   # verdiepingen voor rubbervoetjes
 )
 Z_PCB_ONDER = P['bodem'] + P['vrij_onder']
@@ -117,7 +119,8 @@ def helft():
     trrs = kicad(87.9, 37.0)            # TRRS-jack (bovenrand)
     reset = kicad(85.0, 67.7)           # resetknop (linkerrand)
     oled_hdr = kicad(100.5, 74.6)       # midden OLED-header
-    m2 = [kicad(*p) for p in [(129.6, 59.6), (205.8, 61.8), (129.6, 97.6), (205.8, 100.0), (105.0, 114.8), (86.0, 85.0), (108.0, 85.0)]]
+    th37 = [kicad(*p) for p in [(129.6, 59.6), (205.8, 61.8), (129.6, 97.6), (205.8, 100.0), (105.0, 114.8)]]   # gaten ø4,7
+    m2 = [kicad(*p) for p in [(86.0, 85.0), (108.0, 85.0)]]                                                     # TH1/TH2, gaten ø2,4
 
     pcb_xmax = max(x for x, y in rand)
     pcb_xmin = min(x for x, y in rand)
@@ -136,14 +139,17 @@ def helft():
     bak = bak.cut(prism(inner, P['bodem'], Z_WAND))
     for x, y in m2:
         bak = bak.union(cyl(x, y, P['bus_d'], P['bodem'] - 0.1, Z_PCB_ONDER)).cut(cyl(x, y, P['m2_gat'], P['bodem'] - 2.0, Z_PCB_ONDER + 0.1))
+    # TH3-TH7: pen door het printgat tot onder de plaat (zoals de afstandsbussen van de originele Lily58).
+    # Een steunbus onder de print of een metalen sluitring erop raakt koperpads (3,1-3,4 mm van het gatmidden).
+    for x, y in th37:
+        bak = bak.union(cyl(x, y, P['pen_d'], P['bodem'] - 0.1, Z_WAND))
 
     # uitsparingen in de wand
     zu = Z_PCB_BOVEN
     cut_usb = box(usb[0] - 6.0, pcb_ymax - 1, usb[0] + 6.0, pcb_ymax + 20, zu + 0.5, zu + 12.0)   # ruim; Pro Micro-hoogte nog onbekend
     cut_trrs = box(trrs[0] - 4.0, pcb_ymax - 1, trrs[0] + 4.0, pcb_ymax + 20, zu - 1.0, zu + 7.0)
-    cut_reset = cyl(0, 0, 3.5, 0, 30).rotate((0, 0, 0), (0, 1, 0), 90).translate((pcb_xmin - 15, reset[1], zu + 1.5))
     cut_conn = box(pcb_xmax, j_np[1] - 12.5, x_rechts + 5, j_np[1] + 12.5, zu - 0.5, zu + 7.5)
-    for c in (cut_usb, cut_trrs, cut_reset, cut_conn): bak = bak.cut(c)
+    for c in (cut_usb, cut_trrs, cut_conn): bak = bak.cut(c)   # geen resetgat in de wand meer: de knop wordt van boven ingedrukt
 
     # ---- kap-gebied (Pro Micro, OLED, TRRS) ----
     # Dak met wanden alleen aan de buitenkant (links en boven). Rechts zit de keycap van kolom 1 op 1,4 mm
@@ -156,7 +162,7 @@ def helft():
     th12 = [kicad(86.0, 85.0), kicad(108.0, 85.0)]
     # schroeven M3 in de wand (8 stuks), midden van de wand
     mid = offset_face(rand, P['spleet'] + P['wand'] / 2).val()
-    avoid = [usb, trrs, (reset[0] - 8, reset[1]), (x_rechts - wand_rechts / 2, j_np[1])]
+    avoid = [usb, trrs, (reset[0] - 8, reset[1]), (x_rechts - wand_rechts / 2, j_np[1])]   # reset blijft staan: M3-posities ongewijzigd
     m3, dmin = spread(mid, 8, avoid)
     m3 = [(min(x, x_rechts - wand_rechts / 2), y) for x, y in m3]
     for x, y in m3:
@@ -189,6 +195,7 @@ def helft():
     ox, oy = oled_hdr[0], oled_hdr[1] + 1.5 + 38.0 / 2
     kap = kap.cut(box(ox - 4.5, oy - 13.0, ox + 4.5, oy + 13.0, kz1 - P['kap_dak'] - 1, kz1 + 1))
     kap = kap.cut(cut_usb).cut(cut_trrs)
+    kap = kap.cut(cyl(reset[0], reset[1], P['reset_gat'], kz0, kz1 + 1))   # drukpen naar de resetknop (8,7 mm onder het dak)
     for x, y in th12:                                   # M2 door het dak naar de afstandsbus, verzonken kop
         kap = kap.cut(cyl(x, y, 2.4, kz0, kz1 + 1)).cut(cyl(x, y, 4.4, kz1 - 1.2, kz1 + 1))
     in_kap = [(x, y) for x, y in m3 if x < kx1 and y > ky0]
